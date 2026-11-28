@@ -44,6 +44,7 @@
   body:has(#home:target)     .site-nav a[href="#home"],
   body:has(#about:target)    .site-nav a[href="#about"],
   body:has(#projects:target) .site-nav a[href="#projects"],
+  body:has(#gallery:target)  .site-nav a[href="#gallery"],
   body:has(#contact:target)  .site-nav a[href="#contact"],
   body:has(#privacy:target)  .site-nav a[href="#privacy"] {
     font-weight: 700; text-decoration: underline; color: #000;
@@ -159,7 +160,7 @@
   .thead,
   .row > summary {
     display: grid;
-    grid-template-columns: 1.3fr 2.2fr .7fr 1.2rem;
+    grid-template-columns: 1.3fr 2.2fr .7fr;
     gap: .75rem; align-items: baseline;
     padding: .4rem .7rem;
   }
@@ -188,12 +189,6 @@
   .row > summary:focus-visible {
     outline: 1px dotted #000; outline-offset: -1px;
   }
-
-  .row > summary::after {
-    content: "▸"; justify-self: end;
-    transition: transform .2s ease;
-  }
-  .row[open] > summary::after { transform: rotate(90deg); }
 
   .c-name { font-weight: 600; }
 
@@ -242,6 +237,52 @@
       opacity   .4s ease,
       background .4s ease;
   }
+
+  .gallery {
+    display: flex; flex-direction: column;
+    gap: 1.6rem; margin: 1.25rem 0 0;
+  }
+
+  .shot {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0 1.3rem;
+    align-items: center;
+  }
+
+  .shot:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .shot:nth-child(even) .frame   { grid-column: 2; grid-row: 1; }
+  .shot:nth-child(even) figcaption { grid-column: 1; grid-row: 1; }
+
+  .frame {
+    border: 1px solid #999;
+    background: #fff;
+    padding: 5px;
+    box-shadow: 6px 6px 0 #c9cfdd;
+  }
+
+  .frame img {
+    display: block;
+    width: 100%; height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #eef1f8;
+    background-image:
+      linear-gradient(45deg, #dde3f3 25%, transparent 25%, transparent 75%, #dde3f3 75%),
+      linear-gradient(45deg, #dde3f3 25%, transparent 25%, transparent 75%, #dde3f3 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 9px 9px;
+    font-size: .85rem;
+    color: #565b6e;
+  }
+
+  .shot figcaption p { margin: .35rem 0 0; font-size: .95rem; }
+
+  .shot-title { display: block; font-size: 1.05rem; font-weight: 700; }
+  .shot-meta  { display: block; font-size: .85rem; color: #565b6e; margin-top: .15rem; }
 
   .policy {
     border: 1px solid #999; background: #fafafa;
@@ -340,11 +381,16 @@
   @media (max-width: 40rem) {
     .thead { display: none; }
 
-    .row > summary { grid-template-columns: 1fr 1.2rem; }
+    .shot,
+    .shot:nth-child(even) { grid-template-columns: 1fr; gap: .6rem; }
+    .shot:nth-child(even) .frame     { grid-column: 1; grid-row: 1; }
+    .shot:nth-child(even) figcaption { grid-column: 1; grid-row: 2; }
+    .frame { box-shadow: 5px 5px 0 #c9cfdd; }
+
+    .row > summary { grid-template-columns: 1fr; }
     .row > summary .c-name { grid-column: 1; }
     .row > summary .c-desc { grid-column: 1 / -1; }
     .row > summary .c-year { grid-column: 1 / -1; font-size: .9rem; }
-    .row > summary::after  { grid-column: 2; grid-row: 1; }
 
     .profile img { width: 110px; height: 110px; }
 
@@ -367,6 +413,7 @@
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
+    <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
     <a href="#privacy">Privacy</a>
   </nav>
@@ -401,11 +448,11 @@
     </p>
     <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="game controller"><rect x="2" y="6" width="12" height="6" fill="#3d5fd0"/><rect x="1" y="7" width="1" height="4" fill="#3d5fd0"/><rect x="14" y="7" width="1" height="4" fill="#3d5fd0"/><rect x="2" y="12" width="2" height="1" fill="#2c47a8"/><rect x="12" y="12" width="2" height="1" fill="#2c47a8"/><rect x="4" y="7" width="1" height="3" fill="#ffffff"/><rect x="3" y="8" width="3" height="1" fill="#ffffff"/><rect x="11" y="7" width="2" height="2" fill="#ffd166"/><rect x="9" y="9" width="2" height="2" fill="#e05a5a"/></svg>
-      <span>I used to develop games on Roblox 2021–2025, freelanced, found teams, and worked on various projects of mine and others. In total 520K+ visits. Many times my friends and I made games together so we can share our ideas and create something amazing to play.</span>
+      <span>I used to develop games on Roblox 2021–2025, freelanced, found teams, and worked on various projects of mine and others. In total 520K+ visits. Many times my friends and I made games together so we could share our ideas and create something amazing to play.</span>
     </p>
     <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="open book"><rect x="2" y="3" width="5" height="1" fill="#2c47a8"/><rect x="1" y="4" width="1" height="9" fill="#2c47a8"/><rect x="1" y="13" width="7" height="1" fill="#2c47a8"/><rect x="7" y="3" width="1" height="10" fill="#2c47a8"/><rect x="2" y="4" width="5" height="9" fill="#ffffff"/><rect x="3" y="6" width="3" height="1" fill="#8ea3e0"/><rect x="3" y="8" width="3" height="1" fill="#8ea3e0"/><rect x="3" y="10" width="3" height="1" fill="#8ea3e0"/><rect x="9" y="3" width="5" height="1" fill="#2c47a8"/><rect x="14" y="4" width="1" height="9" fill="#2c47a8"/><rect x="8" y="13" width="7" height="1" fill="#2c47a8"/><rect x="8" y="3" width="1" height="10" fill="#2c47a8"/><rect x="9" y="4" width="5" height="9" fill="#ffffff"/><rect x="10" y="6" width="3" height="1" fill="#8ea3e0"/><rect x="10" y="8" width="3" height="1" fill="#8ea3e0"/><rect x="10" y="10" width="3" height="1" fill="#8ea3e0"/><rect x="2" y="14" width="12" height="1" fill="#8ea3e0"/><rect x="11" y="13" width="1" height="2" fill="#e05a5a"/></svg>
-      <span>I spend my free time reading about different technology industries breakthroughs to combine this knoweledge to see full picture and make great decisions regarding strategy/architecture.</span>
+      <span>I spend my free time reading about different technology industries' breakthroughs to combine this knowledge to see the full picture and make great decisions regarding strategy/architecture.</span>
     </p>
     <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="chess pawn"><rect x="7" y="2" width="2" height="1" fill="#2c47a8"/><rect x="6" y="3" width="4" height="2" fill="#2c47a8"/><rect x="7" y="5" width="2" height="1" fill="#2c47a8"/><rect x="5" y="6" width="6" height="1" fill="#3d5fd0"/><rect x="6" y="7" width="4" height="2" fill="#2c47a8"/><rect x="5" y="9" width="6" height="1" fill="#2c47a8"/><rect x="4" y="10" width="8" height="1" fill="#3d5fd0"/><rect x="3" y="11" width="10" height="1" fill="#2c47a8"/><rect x="2" y="12" width="12" height="2" fill="#3d5fd0"/></svg>
@@ -413,7 +460,7 @@
     </p>
     <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="rising bar chart"><rect x="2" y="9" width="3" height="4" fill="#8ea3e0"/><rect x="6" y="6" width="3" height="7" fill="#3d5fd0"/><rect x="10" y="3" width="3" height="10" fill="#2c47a8"/><rect x="1" y="13" width="14" height="1" fill="#565b6e"/></svg>
-      <span>I recently played a VC simulation game where you need to choose startups to invest in based on their potential. As a startup founder it gave me perspective of VCs and learnt more about metrics of a VC fund. Many of my runs ended up on weekly leaderboards.</span>
+      <span>I recently played a VC simulation game where you need to choose startups to invest in based on their potential. As a startup founder, it gave me the perspective of VCs and I learnt more about the metrics of a VC fund. Many of my runs ended up on weekly leaderboards.</span>
     </p>
   </section>
 
@@ -437,7 +484,6 @@
         <span>Project</span>
         <span>Description</span>
         <span>Year</span>
-        <span></span>
       </div>
 
       <details class="row" data-cat="code">
@@ -447,18 +493,18 @@
           <span class="c-year">2026 - Present</span>
         </summary>
         <div class="detail">
-          <p>I started AkoDB as a practice project in the summer, however as time went by people started having interest in it and I found myself quite interested in it.</p>
+          <p>I started AkoDB as a practice project in the summer; however, as time went by, people started having interest in it, and I found myself quite interested in it.</p>
         </div>
       </details>
 
       <details class="row" data-cat="code">
         <summary>
           <span class="c-name">Estonian Presidential Hackathon sponsored by OpenAI</span>
-          <span class="c-desc">Our team passed into finals after getting product and idea review from the hackathon mentors</span>
+          <span class="c-desc">Our team passed into the finals after getting a product and idea review from the hackathon mentors</span>
           <span class="c-year">2026</span>
         </summary>
         <div class="detail">
-          <p>The hackathon was sponsored by OpenAI and hosted under the Estonian Presidency. Our team made it to the finals after product and idea review from the hackathon mentors.</p>
+          <p>The hackathon was sponsored by OpenAI and hosted under the Estonian Presidency. Our team made it to the finals after a product and idea review from the hackathon mentors.</p>
         </div>
       </details>
 
@@ -469,7 +515,7 @@
           <span class="c-year">2026</span>
         </summary>
         <div class="detail">
-          <p>I made myself a challenge to finish this project in under a week which I managed to do. More about it can be found <a href="https://github.com/Akomon333/Meteorite-Mining-Analysis-API">here</a>.</p>
+          <p>I made myself a challenge to finish this project in under a week, which I managed to do. More about it can be found <a href="https://github.com/Akomon333/Meteorite-Mining-Analysis-API">here</a>.</p>
         </div>
       </details>
 
@@ -486,6 +532,17 @@
 
       <details class="row" data-cat="other">
         <summary>
+          <span class="c-name">Youth as district development</span>
+          <span class="c-desc">Participated in an Erasmus+ project led by Tallinn's biggest district administration.</span>
+          <span class="c-year">2026</span>
+        </summary>
+        <div class="detail">
+          <p>I collected feedback from youth from different schools, helped organize a student conference which was attended by 80+ participants, and many more.</p>
+        </div>
+      </details>
+
+      <details class="row" data-cat="other">
+        <summary>
           <span class="c-name">Tallinn Youth Council</span>
           <span class="c-desc">Serving the youth of Tallinn's largest district</span>
           <span class="c-year">2025 - 2027</span>
@@ -494,6 +551,52 @@
           <p>I was elected to represent Lasnamäe in the Tallinn Youth Council. It helped me learn how politics and bureaucracy work.</p>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section class="page" id="gallery">
+    <h2>Gallery</h2>
+    <p>Photos from the projects, events and places above.</p>
+    <div class="gallery">
+      <figure class="shot">
+        <div class="frame">
+          <img src="gallery/tallinndigitalsummit.jpg" alt="Add a caption for this photo" loading="lazy" width="640" height="480">
+        </div>
+        <figcaption>
+          <span class="shot-title">Tallinn Digital Summit 2026</span>
+          <p>I was selected to volunteer at the Tallinn Digital Summit 2026 on the "Frontier stage", which had many speakers talking about the digital transformation and its challenges, and many more. Volunteering allowed me to get first access to the stage, and I exchanged contacts with many people who attended that stage and attendees overall.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <img src="gallery/redacted.png" alt="Add a caption for this photo" loading="lazy" width="640" height="480">
+        </div>
+        <figcaption>
+          <span class="shot-title">Redacted</span>
+          <p>In the meantime, I spent a lot of time networking, and doing shadow days with many different politicians.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <img src="gallery/presidentialhackathon.png" alt="Add a caption for this photo" loading="lazy" width="640" height="480">
+        </div>
+        <figcaption>
+          <span class="shot-title">Presidential Hackathon Estonia 2026</span>
+          <p>Here I met and talked with Markus Villig, the founder of Bolt, and Alar Karis, at that time the current president of Estonia.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot">
+        <div class="frame">
+          <img src="gallery/noortevolikoguredacted.png" alt="Add a caption for this photo" loading="lazy" width="640" height="480">
+        </div>
+        <figcaption>
+          <span class="shot-title">Tallinn Youth Council</span>
+          <p>Group photo of the candidates who won the election being congratulated by the ex- and current chairmen.</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -617,6 +720,7 @@ Club in 2026.
   Youth City Council, Lasnamäe IT Club.
 - Projects (#projects): filterable list (All / Programming / Other) with
   expandable rows.
+- Gallery (#gallery): photos with short descriptions.
 - Contact (#contact): email, GitHub, LinkedIn, Lichess.
 - Privacy (#privacy): privacy policy and hosting notes.
 - llms.txt (#llms): this file, rendered on the page.
