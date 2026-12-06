@@ -84,6 +84,13 @@
     gap: .7rem;
   }
 
+  .about-view { display: none; }
+  #about:has(#v-pro:checked)      .about-pro,
+  #about:has(#v-personal:checked) .about-personal {
+    display: block;
+    animation: detail-in .35s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
   .ico {
     flex: 0 0 auto;
     width: 28px; height: 28px;
@@ -439,6 +446,16 @@
 
   <section class="page" id="about">
     <h2>About</h2>
+
+    <div class="filters" role="group" aria-label="Choose about view">
+      <input type="radio" name="about-view" id="v-pro" value="pro" checked>
+      <label for="v-pro">Professional</label>
+
+      <input type="radio" name="about-view" id="v-personal" value="personal">
+      <label for="v-personal">Personal</label>
+    </div>
+
+    <div class="about-view about-pro">
     <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="parliament building"><rect x="7" y="2" width="2" height="1" fill="#3d5fd0"/><rect x="6" y="3" width="4" height="1" fill="#3d5fd0"/><rect x="5" y="4" width="6" height="1" fill="#3d5fd0"/><rect x="4" y="5" width="8" height="1" fill="#3d5fd0"/><rect x="3" y="6" width="10" height="1" fill="#2c47a8"/><rect x="4" y="7" width="1" height="5" fill="#8ea3e0"/><rect x="6" y="7" width="1" height="5" fill="#8ea3e0"/><rect x="9" y="7" width="1" height="5" fill="#8ea3e0"/><rect x="11" y="7" width="1" height="5" fill="#8ea3e0"/><rect x="3" y="12" width="10" height="1" fill="#2c47a8"/><rect x="2" y="13" width="12" height="1" fill="#3d5fd0"/></svg>
       <span>At 16 years old, I met the Prime Minister of Estonia. When I was 15, I met 5+ members of parliament, the president of Estonia, 1+ EU parliament members, many other political figures, and at least one founder of a unicorn.</span>
@@ -456,13 +473,29 @@
       <span>I spend my free time reading about different technology industries' breakthroughs to combine this knowledge to see the full picture and make great decisions regarding strategy/architecture.</span>
     </p>
     <p class="about-line">
+      <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="rising bar chart"><rect x="2" y="9" width="3" height="4" fill="#8ea3e0"/><rect x="6" y="6" width="3" height="7" fill="#3d5fd0"/><rect x="10" y="3" width="3" height="10" fill="#2c47a8"/><rect x="1" y="13" width="14" height="1" fill="#565b6e"/></svg>
+      <span>I recently played a VC simulation game where you need to choose startups to invest in based on their potential. As a startup founder, it gave me the perspective of VCs and I learnt more about the metrics of a VC fund. Many of my runs ended up on weekly leaderboards.</span>
+    </p>
+    </div>
+
+    <div class="about-view about-personal">
+    <p class="about-line">
       <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="chess pawn"><rect x="7" y="2" width="2" height="1" fill="#2c47a8"/><rect x="6" y="3" width="4" height="2" fill="#2c47a8"/><rect x="7" y="5" width="2" height="1" fill="#2c47a8"/><rect x="5" y="6" width="6" height="1" fill="#3d5fd0"/><rect x="6" y="7" width="4" height="2" fill="#2c47a8"/><rect x="5" y="9" width="6" height="1" fill="#2c47a8"/><rect x="4" y="10" width="8" height="1" fill="#3d5fd0"/><rect x="3" y="11" width="10" height="1" fill="#2c47a8"/><rect x="2" y="12" width="12" height="2" fill="#3d5fd0"/></svg>
       <span>I like playing chess/strategy videogames and learning about different niches of tech.</span>
     </p>
     <p class="about-line">
-      <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="rising bar chart"><rect x="2" y="9" width="3" height="4" fill="#8ea3e0"/><rect x="6" y="6" width="3" height="7" fill="#3d5fd0"/><rect x="10" y="3" width="3" height="10" fill="#2c47a8"/><rect x="1" y="13" width="14" height="1" fill="#565b6e"/></svg>
-      <span>I recently played a VC simulation game where you need to choose startups to invest in based on their potential. As a startup founder, it gave me the perspective of VCs and I learnt more about the metrics of a VC fund. Many of my runs ended up on weekly leaderboards.</span>
+      <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="tennis racket and ball"><rect x="4" y="2" width="6" height="6" fill="#f3f5fa"/><rect x="5" y="2" width="1" height="6" fill="#8ea3e0"/><rect x="7" y="2" width="1" height="6" fill="#8ea3e0"/><rect x="4" y="4" width="6" height="1" fill="#8ea3e0"/><rect x="4" y="6" width="6" height="1" fill="#8ea3e0"/><rect x="5" y="1" width="4" height="1" fill="#3d5fd0"/><rect x="4" y="2" width="1" height="1" fill="#3d5fd0"/><rect x="9" y="2" width="1" height="1" fill="#3d5fd0"/><rect x="3" y="3" width="1" height="4" fill="#3d5fd0"/><rect x="10" y="3" width="1" height="4" fill="#3d5fd0"/><rect x="4" y="7" width="1" height="1" fill="#3d5fd0"/><rect x="9" y="7" width="1" height="1" fill="#3d5fd0"/><rect x="5" y="8" width="4" height="1" fill="#3d5fd0"/><rect x="6" y="9" width="2" height="1" fill="#3d5fd0"/><rect x="6" y="10" width="2" height="4" fill="#2c47a8"/><rect x="6" y="14" width="2" height="1" fill="#19234a"/><rect x="12" y="9" width="2" height="1" fill="#c6dc3a"/><rect x="11" y="10" width="4" height="2" fill="#c6dc3a"/><rect x="12" y="12" width="2" height="1" fill="#c6dc3a"/><rect x="12" y="10" width="1" height="1" fill="#ffffff"/><rect x="13" y="11" width="1" height="1" fill="#ffffff"/></svg>
+      <span>I enjoy playing tennis.</span>
     </p>
+    <p class="about-line">
+      <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="history scroll"><rect x="3" y="2" width="10" height="2" fill="#b08a4f"/><rect x="2" y="2" width="1" height="2" fill="#8a6d3b"/><rect x="13" y="2" width="1" height="2" fill="#8a6d3b"/><rect x="4" y="4" width="8" height="8" fill="#f1e3c0"/><rect x="5" y="6" width="6" height="1" fill="#8a6d3b"/><rect x="5" y="8" width="6" height="1" fill="#8a6d3b"/><rect x="5" y="10" width="4" height="1" fill="#8a6d3b"/><rect x="3" y="12" width="10" height="2" fill="#b08a4f"/><rect x="2" y="12" width="1" height="2" fill="#8a6d3b"/><rect x="13" y="12" width="1" height="2" fill="#8a6d3b"/></svg>
+      <span>Sometimes I spend time studying history to learn from past mistakes and see how different situations have unfolded.</span>
+    </p>
+    <p class="about-line">
+      <svg class="ico" viewBox="0 0 16 16" role="img" aria-label="two speech bubbles"><rect x="1" y="2" width="8" height="5" fill="#3d5fd0"/><rect x="2" y="7" width="2" height="1" fill="#3d5fd0"/><rect x="2" y="8" width="1" height="1" fill="#3d5fd0"/><rect x="3" y="4" width="1" height="1" fill="#ffffff"/><rect x="5" y="4" width="1" height="1" fill="#ffffff"/><rect x="7" y="4" width="1" height="1" fill="#ffffff"/><rect x="7" y="8" width="8" height="5" fill="#8ea3e0"/><rect x="12" y="13" width="2" height="1" fill="#8ea3e0"/><rect x="13" y="14" width="1" height="1" fill="#8ea3e0"/><rect x="9" y="10" width="1" height="1" fill="#2c47a8"/><rect x="11" y="10" width="1" height="1" fill="#2c47a8"/><rect x="13" y="10" width="1" height="1" fill="#2c47a8"/></svg>
+      <span>I enjoy chatting with people and hearing their perspectives and learning something new.</span>
+    </p>
+    </div>
   </section>
 
   <section class="page" id="projects">
@@ -717,8 +750,10 @@ Club in 2026.
 ## Pages
 
 - Home (#home): name, role (Founder of AkoDB (<a href="https://akodb.com" target="_blank" rel="noopener noreferrer">akodb.com</a>)), portrait.
-- About (#about): chess, tech niches, Roblox development 2021-2025, Tallinn
-  Youth City Council, Lasnamäe IT Club.
+- About (#about): Professional / Personal switch. Professional: Roblox
+  development 2021-2025, Tallinn Youth City Council, Lasnamäe IT Club, VC
+  simulation. Personal: chess/strategy games, tennis, history, chatting
+  with people.
 - Projects (#projects): filterable list (All / Programming / Other) with
   expandable rows.
 - Gallery (#gallery): photos with short descriptions.
